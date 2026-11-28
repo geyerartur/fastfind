@@ -8,7 +8,7 @@ pre-commit:
 
     - name: check-entry
       glob: "*.{nim,nims}"
-      run: nim check --styleCheck:usages --hints:off src/my_app.nim
+      run: nim check --styleCheck:usages --hints:off src/fastfind.nim
 
 commit-msg:
   commands:
