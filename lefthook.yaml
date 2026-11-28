@@ -1,0 +1,25 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: format
+      glob: "*.{nim,nims,nimble}"
+      run: nph {staged_files}
+      stage_fixed: true
+
+    - name: check-entry
+      glob: "*.{nim,nims}"
+      run: nim check --styleCheck:usages --hints:off src/my_app.nim
+
+commit-msg:
+  commands:
+    conventional-commit:
+      run: sh scripts/conventional-commit.sh {1}
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: unit-tests
+      run: nimble test
+
+    - name: build-release
+      run: nimble build -d:release
