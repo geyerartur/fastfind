@@ -21,7 +21,7 @@ proc main() =
 
       discard indexPath(args[1])
     else:
-      echo("Unknown command: ", args[0])
+      echo("Unknown command: " & args[0])
       printHelp()
   else:
     printHelp()

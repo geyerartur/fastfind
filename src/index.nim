@@ -1,4 +1,5 @@
 import std/os
+import ./util/db
 
 proc indexPath*(path: string): bool =
   if len(path) == 0:
@@ -13,6 +14,7 @@ proc indexPath*(path: string): bool =
       discard indexPath(filePath)
     of pcFile:
       echo(filePath)
+      saveIndexedFiles()
     else:
       discard
 
